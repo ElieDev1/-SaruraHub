@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}Plans — {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="text-center mb-5">
+    <h1>Choose your plan</h1>
+    <p class="text-muted">Pick the SaruraHub plan that suits your business.</p>
+  </div>
+  <div class="row g-4">
+    {% for p in plans %}
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm {% if p.tier == 'premium' %}border-success border-2{% endif %}">
+          <div class="card-body text-center">
+            <h3>{{ p.name }}</h3>
+            <p class="text-muted">{{ p.description }}</p>
+            <h2 class="my-3">
+              {% if p.price_monthly == 0 %}Free
+              {% else %}{{ p.price_monthly|floatformat:0|intcomma }} <small class="text-muted">{{ p.currency }} / mo</small>
+              {% endif %}
+            </h2>
+            <ul class="list-unstyled text-start mb-4">
+              <li><i class="bi bi-check-lg text-success"></i> Up to {{ p.max_listings }} listings</li>
+              <li>{% if p.can_feature_listings %}<i class="bi bi-check-lg text-success"></i>{% else %}<i class="bi bi-x text-muted"></i>{% endif %} Feature your listings</li>
+              <li>{% if p.can_access_premium_training %}<i class="bi bi-check-lg text-success"></i>{% else %}<i class="bi bi-x text-muted"></i>{% endif %} Premium training access</li>
+              <li>{% if p.has_priority_support %}<i class="bi bi-check-lg text-success"></i>{% else %}<i class="bi bi-x text-muted"></i>{% endif %} Priority support</li>
+              <li>{% if p.has_weather_alerts_sms %}<i class="bi bi-check-lg text-success"></i>{% else %}<i class="bi bi-x text-muted"></i>{% endif %} SMS weather alerts</li>
+            </ul>
+            {% if user.is_authenticated %}
+              <a href="{% url 'subscriptions:subscribe' p.tier %}" class="btn btn-success w-100">Choose {{ p.name }}</a>
+            {% else %}
+              <a href="{% url 'accounts:signup' %}" class="btn btn-success w-100">Sign up</a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

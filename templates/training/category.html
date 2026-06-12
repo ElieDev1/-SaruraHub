@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ category.name }} — Training{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <h1 class="h3">{{ category.name }}</h1>
+  <p class="text-muted">{{ category.description }}</p>
+  <ul class="list-group">
+    {% for a in articles %}
+      <li class="list-group-item"><a href="{{ a.get_absolute_url }}">{{ a.title }}</a></li>
+    {% empty %}
+      <li class="list-group-item text-muted">No articles in this category yet.</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

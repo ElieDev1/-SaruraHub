@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Conversation — {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <a href="{% url 'messaging:inbox' %}" class="text-muted">← Back to inbox</a>
+  <h1 class="h4 mt-2">{{ conversation.subject|default:"Conversation" }}</h1>
+  {% if other %}<p class="text-muted">With {{ other.get_full_name|default:other.username }}</p>{% endif %}
+  <div class="card shadow-sm">
+    <div class="card-body" style="max-height:60vh;overflow-y:auto;">
+      {% for m in messages %}
+        <div class="mb-3 d-flex {% if m.sender == user %}justify-content-end{% endif %}">
+          <div class="p-2 rounded {% if m.sender == user %}bg-success text-white{% else %}bg-light{% endif %}" style="max-width:75%;">
+            <div class="small {% if m.sender == user %}text-white-50{% else %}text-muted{% endif %}">
+              {{ m.sender.get_full_name|default:m.sender.username }} · {{ m.created_at|date:"M d, H:i" }}
+            </div>
+            <div>{{ m.body|linebreaks }}</div>
+          </div>
+        </div>
+      {% empty %}
+        <p class="text-muted text-center py-4">No messages yet — start the conversation.</p>
+      {% endfor %}
+    </div>
+    <div class="card-footer">
+      <form method="post">
+        {% csrf_token %}
+        <div class="input-group">
+          <textarea name="body" class="form-control" rows="2" placeholder="Write a message..." required></textarea>
+          <button class="btn btn-success"><i class="bi bi-send"></i></button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

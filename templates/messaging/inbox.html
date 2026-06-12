@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Inbox — {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <h1 class="h3 mb-4">Inbox</h1>
+  <ul class="list-group shadow-sm">
+    {% for c in conversations %}
+      <a class="list-group-item list-group-item-action" href="{% url 'messaging:conversation' c.pk %}">
+        <div class="d-flex justify-content-between">
+          <div>
+            <strong>{{ c.subject|default:"(no subject)" }}</strong>
+            <div class="small text-muted">
+              {% for p in c.participants.all %}{% if p != user %}{{ p.get_full_name|default:p.username }}{% endif %}{% endfor %}
+            </div>
+          </div>
+          <small class="text-muted">{{ c.updated_at|timesince }} ago</small>
+        </div>
+      </a>
+    {% empty %}
+      <li class="list-group-item text-muted">No conversations yet.</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}About — {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <h1>About {{ SITE_NAME }}</h1>
+  <p class="lead">{{ SITE_TAGLINE }}</p>
+  <p>SaruraHub is a modern agricultural platform that brings together farmers, traders, and extension officers across Rwanda. We help farmers list their produce, traders source quality goods, and everyone make better decisions with training and weather intelligence.</p>
+  <h3 class="mt-4">Our Pillars</h3>
+  <ul>
+    <li><strong>Marketplace:</strong> A trusted space for farm products.</li>
+    <li><strong>Training Center:</strong> Free and premium agricultural knowledge.</li>
+    <li><strong>Weather Center:</strong> Forecasts and farming advice powered by OpenWeatherMap.</li>
+    <li><strong>Direct messaging:</strong> Talk to your buyers and sellers.</li>
+  </ul>
+</div>
+{% endblock %}

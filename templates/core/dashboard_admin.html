@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}Admin Dashboard — {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <h1 class="h3 mb-4">Admin Dashboard</h1>
+  <div class="row g-3 mb-4">
+    <div class="col-md-2"><div class="card stat-card"><div class="card-body"><div class="text-muted small">Users</div><div class="h3 mb-0">{{ stats.users }}</div></div></div></div>
+    <div class="col-md-2"><div class="card stat-card"><div class="card-body"><div class="text-muted small">Farmers</div><div class="h3 mb-0">{{ stats.farmers }}</div></div></div></div>
+    <div class="col-md-2"><div class="card stat-card"><div class="card-body"><div class="text-muted small">Traders</div><div class="h3 mb-0">{{ stats.traders }}</div></div></div></div>
+    <div class="col-md-2"><div class="card stat-card"><div class="card-body"><div class="text-muted small">Products</div><div class="h3 mb-0">{{ stats.products }}</div></div></div></div>
+    <div class="col-md-2"><div class="card stat-card"><div class="card-body"><div class="text-muted small">Orders</div><div class="h3 mb-0">{{ stats.orders }}</div></div></div></div>
+    <div class="col-md-2"><div class="card stat-card"><div class="card-body"><div class="text-muted small">Articles</div><div class="h3 mb-0">{{ stats.articles }}</div></div></div></div>
+  </div>
+  <div class="row g-4">
+    <div class="col-lg-5">
+      <div class="card shadow-sm">
+        <div class="card-header"><strong>Top categories</strong></div>
+        <ul class="list-group list-group-flush">
+          {% for c in top_categories %}
+            <li class="list-group-item d-flex justify-content-between">
+              <span>{{ c.name }}</span><span class="badge bg-success">{{ c.num }} products</span>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+    <div class="col-lg-7">
+      <div class="card shadow-sm">
+        <div class="card-header"><strong>Recent orders</strong></div>
+        <div class="table-responsive">
+          <table class="table mb-0">
+            <thead><tr><th>Ref</th><th>Trader</th><th>Farmer</th><th>Total</th><th>Status</th></tr></thead>
+            <tbody>
+              {% for o in recent_orders %}
+                <tr>
+                  <td><a href="{% url 'marketplace:order_detail' o.reference %}">{{ o.reference }}</a></td>
+                  <td>{{ o.trader.username }}</td>
+                  <td>{{ o.farmer.username }}</td>
+                  <td>{{ o.total_price|floatformat:0|intcomma }}</td>
+                  <td><span class="badge bg-secondary">{{ o.get_status_display }}</span></td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="mt-4"><a href="/admin/" class="btn btn-outline-success"><i class="bi bi-gear"></i> Open Django admin</a></p>
+</div>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+{% block title %}Edit Profile — {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <h1 class="h3 mb-4">Edit profile</h1>
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="card p-4 shadow-sm">
+          <h5>Account</h5>
+          {{ u_form|crispy }}
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card p-4 shadow-sm">
+          <h5>Profile</h5>
+          {{ p_form|crispy }}
+        </div>
+      </div>
+    </div>
+    <button class="btn btn-success mt-3">Save changes</button>
+  </form>
+</div>
+{% endblock %}

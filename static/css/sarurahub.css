@@ -1,0 +1,39 @@
+:root {
+  --sarura-green: #2e7d32;
+  --sarura-gold: #f9a825;
+}
+body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.bg-success { background-color: var(--sarura-green) !important; }
+.btn-warning { background-color: var(--sarura-gold); border-color: var(--sarura-gold); }
+.hero {
+  background: linear-gradient(135deg, rgba(46,125,50,0.92), rgba(27,94,32,0.88)),
+              url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1600') center/cover;
+  color: #fff;
+  padding: 6rem 0 5rem;
+}
+.product-card .card-img-top {
+  height: 200px;
+  object-fit: cover;
+  background: #e9ecef;
+}
+.category-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .5rem 1rem;
+  background: #fff;
+  border: 1px solid #dee2e6;
+  border-radius: 999px;
+  text-decoration: none;
+  color: inherit;
+  transition: all .15s ease;
+}
+.category-pill:hover { border-color: var(--sarura-green); color: var(--sarura-green); }
+.stat-card {
+  border-left: 4px solid var(--sarura-green);
+}
+.weather-icon {
+  font-size: 3rem;
+  color: var(--sarura-gold);
+}
+.notification-unread { background: #fff8e1; }

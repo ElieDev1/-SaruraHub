@@ -1,0 +1,18 @@
+{% load humanize %}
+<div class="card h-100 shadow-sm product-card">
+  {% if product.main_image %}
+    <img src="{{ product.main_image.url }}" class="card-img-top" alt="{{ product.title }}">
+  {% else %}
+    <div class="card-img-top d-flex align-items-center justify-content-center text-muted">
+      <i class="bi bi-image" style="font-size:3rem"></i>
+    </div>
+  {% endif %}
+  <div class="card-body">
+    <span class="badge bg-success mb-2">{{ product.category.name }}</span>
+    {% if product.is_organic %}<span class="badge bg-warning text-dark mb-2">Organic</span>{% endif %}
+    <h6 class="card-title mb-1">{{ product.title|truncatechars:48 }}</h6>
+    <p class="card-text mb-1"><strong>{{ product.price|floatformat:0|intcomma }} RWF</strong> / {{ product.get_unit_display }}</p>
+    <p class="small text-muted mb-2"><i class="bi bi-geo-alt"></i> {{ product.location_district }}</p>
+    <a href="{{ product.get_absolute_url }}" class="btn btn-sm btn-outline-success stretched-link">View</a>
+  </div>
+</div>

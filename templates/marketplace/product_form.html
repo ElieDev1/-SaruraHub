@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+{% block title %}{% if product %}Edit Product{% else %}List a Product{% endif %} — {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <h1 class="h3 mb-4">{% if product %}Edit{% else %}List a new{% endif %} product</h1>
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form|crispy }}
+    <button class="btn btn-success">{% if product %}Save{% else %}Publish{% endif %}</button>
+  </form>
+</div>
+{% endblock %}

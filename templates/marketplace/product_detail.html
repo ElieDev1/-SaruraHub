@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% load humanize crispy_forms_tags %}
+{% block title %}{{ product.title }} — {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <div class="row g-4">
+    <div class="col-md-6">
+      {% if product.main_image %}
+        <img src="{{ product.main_image.url }}" class="img-fluid rounded shadow-sm" alt="{{ product.title }}">
+      {% else %}
+        <div class="bg-light rounded p-5 text-center text-muted">No image</div>
+      {% endif %}
+      {% if product.images.all %}
+        <div class="row g-2 mt-2">
+          {% for img in product.images.all %}
+            <div class="col-3"><img src="{{ img.image.url }}" class="img-fluid rounded" alt=""></div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+    <div class="col-md-6">
+      <span class="badge bg-success mb-2">{{ product.category.name }}</span>
+      {% if product.is_organic %}<span class="badge bg-warning text-dark">Organic</span>{% endif %}
+      <h1 class="h3">{{ product.title }}</h1>
+      <p class="text-muted">By <a href="{% url 'accounts:profile' product.farmer.username %}">{{ product.farmer.get_full_name|default:product.farmer.username }}</a> · <i class="bi bi-geo-alt"></i> {{ product.location_district }}{% if product.location_sector %}, {{ product.location_sector }}{% endif %}</p>
+      <h2 class="text-success">{{ product.price|floatformat:0|intcomma }} RWF <small class="text-muted">/ {{ product.get_unit_display }}</small></h2>
+      <p><strong>Availability:</strong>
+        {% if product.is_available %}<span class="badge bg-success">Available</span>{% else %}<span class="badge bg-secondary">{{ product.get_availability_display }}</span>{% endif %}
+      </p>
+      <p><strong>Quantity available:</strong> {{ product.quantity_available }} {{ product.get_unit_display }}<br>
+         <strong>Min order:</strong> {{ product.min_order }} {{ product.get_unit_display }}</p>
+      <p>{{ product.description|linebreaks }}</p>
+
+      {% if user.is_authenticated and user.is_trader %}
+        <a href="{% url 'marketplace:place_order' product.slug %}" class="btn btn-success btn-lg"><i class="bi bi-cart"></i> Place Order</a>
+      {% endif %}
+
+      {% if user.is_authenticated and user != product.farmer %}
+        <a href="{% url 'messaging:start_conversation' product.farmer.id %}" class="btn btn-outline-success"><i class="bi bi-chat-dots"></i> Message farmer</a>
+      {% endif %}
+
+      {% if user == product.farmer %}
+        <a href="{% url 'marketplace:product_update' product.slug %}" class="btn btn-outline-success">Edit</a>
+        <form method="post" action="{% url 'marketplace:product_delete' product.slug %}" class="d-inline" onsubmit="return confirm('Delete this product?')">
+          {% csrf_token %}<button class="btn btn-outline-danger">Delete</button>
+        </form>
+      {% endif %}
+
+      {% if user.is_authenticated %}
+        <div class="card mt-4">
+          <div class="card-body">
+            <h5>Send an inquiry</h5>
+            <form method="post" action="{% url 'marketplace:create_inquiry' product.slug %}">
+              {% csrf_token %}
+              {{ inquiry_form|crispy }}
+              <button class="btn btn-success">Send inquiry</button>
+            </form>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if related_products %}
+    <h3 class="mt-5">Related products</h3>
+    <div class="row g-3">
+      {% for p in related_products %}
+        <div class="col-md-3">{% include "marketplace/_product_card.html" with product=p %}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

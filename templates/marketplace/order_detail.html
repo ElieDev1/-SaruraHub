@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}Order {{ order.reference }} — {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <h1 class="h3">Order {{ order.reference }}</h1>
+  <p><span class="badge bg-secondary">{{ order.get_status_display }}</span></p>
+  <div class="row g-4">
+    <div class="col-md-6">
+      <div class="card p-3">
+        <h5>Product</h5>
+        <p><a href="{{ order.product.get_absolute_url }}">{{ order.product.title }}</a></p>
+        <p>{{ order.quantity }} {{ order.product.get_unit_display }} × {{ order.unit_price|floatformat:0|intcomma }} RWF = <strong>{{ order.total_price|floatformat:0|intcomma }} RWF</strong></p>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card p-3">
+        <h5>Parties</h5>
+        <p><strong>Farmer:</strong> {{ order.farmer.get_full_name|default:order.farmer.username }}<br>
+           <strong>Trader:</strong> {{ order.trader.get_full_name|default:order.trader.username }}</p>
+        {% if order.delivery_address %}<p><strong>Delivery:</strong> {{ order.delivery_address }}, {{ order.delivery_district }}</p>{% endif %}
+        {% if order.notes %}<p><strong>Notes:</strong> {{ order.notes }}</p>{% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
